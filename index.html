@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>The 3D Printed Forge</title>
+  <style>
+    body {
+      background-image: url("The 3D Printed Forge.JPG");
+      background-size: cover;
+      
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #a82b6d;
+      margin-bottom: 20px;
+    }
+h2 {
+      color: #ffa1d3;
+      margin-bottom: 20px;
+    }
+    /* Contenedor de la galería */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    /* Tarjeta de cada miniatura */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    /* Imagen más pequeña */
+    .card img {
+      max-width: 100px;
+      height: auto;
+      display: block;
+      margin: auto;
+      border-radius: 6px;
+    }
+
+    .card p {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #5a0c35;
+    }
+
+    /* Modal para ampliar imagen */
+    .modal {
+      display: none; /* oculto por defecto */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #fff;
+    }
+
+    .modal:target {
+      display: flex;
+    }
+
+    /* Botón cerrar */
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .close:hover {
+      color: #ffb6d6;
+    }
+  </style>
+</head>
+<body>
+  <h1>The 3D Printed Forge</h1>
+<h2> Heroes</h2>
+  <div class="gallery">
+    <a href="#img1" class="card">
+      <img src="Lien, Sharp Sight.png" alt="Lien, Sharp Sight">
+      <p>Lien, Sharp Sight</p>
+    </a>
+    <a href="#img2" class="card">
+      <img src="Syndra Burrfoot.png" alt="Syndra Burrfoot">
+      <p>Syndra Burrfoot</p>
+    </a>
+    <a href="#img3" class="card">
+      <img src="Abras Eleram.png" alt="Abras Eleram">
+      <p>Abras Eleram</p>
+    </a>
+    <a href="#img4" class="card">
+      <img src="Lugvor Ulskin.png" alt="Lugvor Ulskin">
+      <p>Lugvor Ulskin</p>
+    </a>
+    <a href="#img5" class="card">
+      <img src="Alart, the Spearknight.png" alt="Alart, the Spearknight">
+      <p>Lien, Sharp Sight</p>
+    </a>
+    <a href="#img6" class="card">
+      <img src="Imayn, Wyrmguard Traitor.png" alt="Imayn, Wyrmguard Traitor">
+      <p>Alart, the Spearknight</p>
+    </a>
+     <a href="#img7" class="card">
+      <img src="Annah-of-the-Flames.png" alt="Annah-of-the-Flames">
+      <p>Annah-of-the-Flames</p>
+    </a>
+     <a href="#img8" class="card">
+      <img src="Kallista Everun.png" alt="Kallista Everun">
+      <p>Kallista Everun</p>
+    </a>
+     <a href="#img9" class="card">
+      <img src="Qydon.png" alt="Qydon">
+      <p>Qydon</p>
+    </a>
+  
+     <a href="#img10" class="card">
+      <img src="Eve Fargrace, Sinslayer.png" alt="Eve Fargrace, Sinslayer">
+      <p>Eve Fargrace, Sinslayer</p>
+    </a>
+
+     <a href="#img11" class="card">
+      <img src="Maximus, Merciless Gladiator.png" alt="Maximus, Merciless Gladiator">
+      <p>Maximus, Merciless Gladiator</p>
+    </a>
+  
+     <a href="#img12" class="card">
+      <img src="Rhys, the Burnt Fighter.png" alt="Rhys, the Burnt Fighter">
+      <p>Rhys, the Burnt Fighter</p>
+    </a>
+  
+     <a href="#img13" class="card">
+      <img src="Vanchu Hellrider.png" alt="Vanchu Hellrider">
+      <p>Vanchu Hellrider</p>
+    </a>
+    <a href="#img14" class="card">
+      <img src="Athos, Charming Scoundrel.png" alt="Athos, Charming Scoundrel">
+      <p>Athos, Charming Scoundrel</p>
+    </a>
+      <a href="#img15" class="card">
+      <img src="Kersh, the Kind Guardian.png" alt="Kersh, the Kind Guardian">
+      <p>Kersh, the Kind Guardian</p>
+    </a>
+      <a href="#img16" class="card">
+      <img src="Norem Gneeve.png" alt="Norem Gneeve">
+      <p>Norem Gneeve</p>
+    </a>
+      <a href="#img17" class="card">
+      <img src="Virex.png" alt="Virex">
+      <p>Virex</p>
+    </a>
+     <a href="#img18" class="card">
+      <img src="Brigham Deathstoker.png" alt="Brigham Deathstoker">
+      <p>Brigham Deathstoker</p>
+    </a>
+     <a href="#img19" class="card">
+      <img src="Laura Anselina.png" alt="Laura Anselina">
+      <p>Laura Anselina</p>
+    </a>
+    <a href="#img20" class="card">
+      <img src="Lorwen Markfall.png" alt="Lorwen Markfall">
+      <p>Lorwen Markfall</p>
+    </a>
+    <a href="#img21" class="card">
+      <img src="Lamara Moonray.png" alt="Lamara Moonray">
+      <p>Lamara Moonray</p>
+    </a>
+    <a href="#img22" class="card">
+      <img src="Jathas Springblade.png" alt="Jathas Springblade">
+      <p>Jathas Springblade</p>
+    </a>
+    <a href="#img23" class="card">
+      <img src="Garver Mosshands.png" alt="Garver Mosshands">
+      <p>Garver Mosshands</p>
+    </a>
+    <a href="#img24" class="card">
+      <img src="Iaros Gloomstar.png" alt="Iaros Gloomstar">
+      <p>Iaros Gloomstar</p>
+    </a>
+    <a href="#img25" class="card">
+      <img src="Soft Dagger.png" alt="Soft Dagger">
+      <p>Soft Dagger</p>
+    </a>
+     <a href="#img26" class="card">
+      <img src="Cornelia Dawne.png" alt="Cornelia Dawne">
+      <p>Cornelia Dawne</p>
+    </a>
+     <a href="#img27" class="card">
+      <img src="Nathan, the Hound.png" alt="Nathan, the Hound">
+      <p>Nathan, the Hound</p>
+    </a>
+     <a href="#img28" class="card">
+      <img src="Tainted Hunter.png" alt="Tainted Hunter">
+      <p>Tainted Hunter</p>
+    </a>
+     <a href="#img29" class="card">
+      <img src="King Arthur Pendragon.png" alt="King Arthur Pendragon">
+      <p>King Arthur Pendragon</p>
+    </a>
+     <a href="#img30" class="card">
+      <img src="Lancelot of the Lake.png" alt="Lancelot of the Lake">
+      <p>Lancelot of the Lake</p>
+    </a>
+     <a href="#img31" class="card">
+      <img src="Merlin, Archmage of Camelot.png" alt="Merlin, Archmage of Camelot">
+      <p>Merlin, Archmage of Camelot</p>
+    </a>
+     <a href="#img32" class="card">
+      <img src="Queen Guinevere.png" alt="Queen Guinevere">
+      <p>Queen Guinevere</p>
+    </a>
+     <a href="#img33" class="card">
+      <img src="Lady of the Lake.png" alt="Lady of the Lake">
+      <p>Lady of the Lake</p>
+    </a>
+     <a href="#img34" class="card">
+      <img src="Dindrane, Grail Heroine.png" alt="Dindrane, Grail Heroine">
+      <p>Dindrane, Grail Heroine</p>
+    </a>
+  <a href="#img35" class="card">
+      <img src="Alice, Heartbreaker.png" alt="Alice, Heartbreaker">
+      <p>Alice, Heartbreaker</p>
+    </a>
+      <a href="#img36" class="card">
+      <img src="Tenniel, Mad Hatter.png" alt="Tenniel, Mad Hatter">
+      <p>Tenniel, Mad Hatter</p>
+    </a>
+      <a href="#img37" class="card">
+      <img src="Lewis Carrott.png" alt="Lewis Carrott">
+      <p>Lewis Carrott</p>
+    </a>
+  </div>
+
+
+  <!-- Mini grande -->
+  <div id="img1" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Lien, Sharp Sight.png" alt="Lien, Sharp Sight ampliada">
+  </div>
+
+  <div id="img2" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Syndra Burrfoot.png" alt="Syndra Burrfoot ampliada">
+  </div>
+
+  <div id="img3" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Abras Eleram.png" alt="Miniatura 3 ampliada">
+  </div>
+
+  <div id="img4" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Lugvor Ulskin.png" alt="Miniatura 4 ampliada">
+  </div>
+
+   <div id="img5" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Alart, the Spearknight.png" alt="Miniatura 4 ampliada">
+  </div>
+
+  <div id="img6" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Imayn, Wyrmguard Traitor.png" alt="Miniatura 4 ampliada">
+  </div>
+  
+  <div id="img7" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Annah-of-the-Flames.png" alt="Miniatura 4 ampliada">
+  </div>
+
+  <div id="img8" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Kallista Everun.png" alt="">
+  </div>
+
+   <div id="img9" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Qydon.png" alt="">
+  </div>
+
+  <div id="img10" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Eve Fargrace, Sinslayer.png" alt="">
+  </div>
+
+  <div id="img11" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Maximus, Merciless Gladiator.png" alt="">
+  </div>
+
+  <div id="img12" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Rhys, the Burnt Fighter.png" alt="">
+  </div>
+
+  <div id="img13" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Vanchu Hellrider.png" alt="">
+  </div>
+
+
+   <div id="img14" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Athos, Charming Scoundrel.png" alt="">
+  </div>
+
+   <div id="img15" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Kersh, the Kind Guardian.png" alt="">
+  </div>
+
+   <div id="img16" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Norem Gneeve.png" alt="">
+  </div>
+
+  <div id="img17" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Virex.png" alt="">
+  </div>
+
+  <div id="img18" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Brigham Deathstoker.png" alt="">
+  </div>
+
+  <div id="img19" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Laura Anselina.png" alt="">
+  </div>
+
+   <div id="img20" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Lorwen Markfall.png" alt="">
+  </div>
+
+   <div id="img21" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Lamara Moonray.png" alt="">
+  </div>
+
+   <div id="img22" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Jathas Springblade.png" alt="">
+  </div>
+  
+    <div id="img23" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Garver Mosshands.png" alt="">
+  </div>
+  
+    <div id="img24" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Iaros Gloomstar.png" alt="">
+  </div>
+
+    <div id="img25" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Soft Dagger.png" alt="">
+  </div>
+
+    <div id="img26" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Cornelia Dawne.png" alt="">
+  </div>
+
+    <div id="img27" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Nathan, the Hound.png" alt="">
+  </div>
+
+    <div id="img28" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Tainted Hunter.png" alt="">
+  </div>
+
+    <div id="img29" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="King Arthur Pendragon.png" alt="">
+  </div>
+   
+  <div id="img30" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Lancelot of the Lake.png" alt="">
+    </div>
+
+    <div id="img31" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="Merlin, Archmage of Camelot.png" alt="">
+    </div>
+
+    <div id="img32" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Queen Guinevere.png" alt="">
+      </div>
+
+    <div id="img33" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Lady of the Lake.png" alt="">
+      </div>
+
+    <div id="img34" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Dindrane, Grail Heroine.png" alt="">
+      </div>
+
+    <div id="img35" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Alice, Heartbreaker.png" alt="">
+      </div>
+
+    <div id="img36" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Tenniel, Mad Hatter.png" alt="">
+      </div>
+
+    <div id="img37" class="modal">
+      <a href="#" class="close">&times;</a>
+      <img src="Lewis Carrott.png" alt="">
+      </div>
+</body>
+</html>
